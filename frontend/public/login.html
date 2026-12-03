@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Masuk · Virtual Office</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="Pintu masuk Virtual Office. Seorang satpam berjaga dan meminta identitas Anda."></canvas>
+<div id="say" hidden><span id="sayText" aria-hidden="true"></span></div>
+<div id="sayLive" class="sr" role="status" aria-live="polite"></div>
+<form id="loginForm" class="card" autocomplete="on">
+  <div class="tag">🪪 Kartu identitas</div>
+  <h1>Pos Keamanan</h1>
+  <div id="officeName" class="office"></div>
+  <label>ID pengguna<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32"></label>
+  <label>Kata sandi<span class="pw"><input name="password" type="password" autocomplete="current-password" required maxlength="200"><button type="button" id="toggle" aria-label="Tampilkan kata sandi">👁</button></span></label>
+  <button id="go" type="submit">Tunjukkan ID</button>
+  <p id="msg" class="msg" role="alert"></p>
+  <a id="switch" href="index.html">← Ganti kantor</a>
+</form>
+<div id="fade"></div>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

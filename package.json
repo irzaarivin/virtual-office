@@ -1,0 +1,12 @@
+{
+  "name": "virtual-office",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isometric virtual office for Codex agents: a backend (API) and a frontend (static app), run and deployed separately",
+  "scripts": {
+    "backend": "npm --prefix backend start",
+    "frontend": "npm --prefix frontend start",
+    "demo": "node scripts/dev.js",
+    "test": "npm --prefix backend test && npm --prefix frontend test"
+  }
+}

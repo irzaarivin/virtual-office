@@ -1,0 +1,18 @@
+{
+  "name": "virtual-office-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Virtual Office backend: API that runs Codex sessions on the host terminal (no UI)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "demo": "node src/server.js --fake",
+    "test": "node --test",
+    "user": "node scripts/user.js",
+    "office": "node scripts/office.js"
+  }
+}

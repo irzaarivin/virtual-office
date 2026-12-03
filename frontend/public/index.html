@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pilih Kantor · Virtual Office</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="select.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main class="lobby">
+  <h1>🏢 Virtual Office</h1>
+  <p class="sub">Pilih kantor yang ingin Anda masuki. Setiap kantor adalah satu server backend dengan karyawan dan sesi Codex-nya sendiri.</p>
+  <p id="banner" class="banner" role="alert" hidden></p>
+  <div id="offices" class="cards"></div>
+  <button id="addOffice" class="primary">＋ Tambah Kantor</button>
+</main>
+<dialog id="officeDlg">
+  <form id="officeForm" method="dialog">
+    <h2 id="dlgTitle">Tambah Kantor</h2>
+    <label for="oName">Nama kantor</label>
+    <input id="oName" name="name" required maxlength="40" autocomplete="off" placeholder="mis. Kantor Jakarta">
+    <label for="oUrl">URL backend</label>
+    <input id="oUrl" name="url" required autocomplete="off" inputmode="url" placeholder="http://localhost:3000">
+    <label for="oKey">Kunci kantor</label>
+    <span class="pw"><input id="oKey" name="key" type="password" required maxlength="200" autocomplete="off" spellcheck="false" placeholder="vok_…"><button type="button" id="oToggle" aria-label="Tampilkan kunci">👁</button></span>
+    <small>Kunci dicetak oleh backend saat start, atau lihat dengan <code>npm run office -- show</code>. Disimpan hanya di browser ini.</small>
+    <p id="oTest" class="test" role="status"></p>
+    <p id="oErr" class="err" role="alert"></p>
+    <div class="row"><button type="button" id="oCancel">Batal</button><button type="button" id="oProbe">Uji koneksi</button><button type="submit" id="oSave" class="primary">Simpan</button></div>
+  </form>
+</dialog>
+<script type="module" src="js/select.js"></script>
+</body>
+</html>

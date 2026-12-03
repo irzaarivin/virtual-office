@@ -1,0 +1,14 @@
+{
+  "name": "virtual-office-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Virtual Office frontend: static app that connects to one or more backends (offices)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

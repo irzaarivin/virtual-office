@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Virtual Office</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Kantor virtual isometrik dengan karyawan Codex"></canvas>
+<div id="top" class="g">
+  <b>Virtual Office</b><div id="mode"></div><div id="chips"></div>
+  <div id="who"></div>
+  <button id="add" class="primary">＋ Tambah Karyawan</button> <button id="logout" class="link">Keluar</button> <a id="switch" class="link" href="index.html">Ganti kantor</a>
+  <div id="leave" hidden><div class="lbl">Sedang libur (klik untuk membuka)</div><div id="leaveList"></div></div>
+</div>
+<div id="bubbles"></div>
+<div id="empty" class="g" hidden>Kantor masih kosong.<br>Klik <b>＋ Tambah Karyawan</b> untuk memulai.</div>
+<div id="zoom" class="g"><button id="zi" aria-label="Perbesar">+</button><button id="zo" aria-label="Perkecil">−</button><button id="zr" aria-label="Atur ulang kamera">⌂</button></div>
+<div id="hint">Seret untuk menggeser · scroll atau cubit untuk zoom · klik karyawan</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<aside id="panel" class="g" hidden></aside>
+<dialog id="addDlg">
+  <form id="addForm" method="dialog">
+    <h2>Tambah Karyawan</h2>
+    <label>Nama<input name="name" required maxlength="40" autocomplete="off" placeholder="mis. Budi"></label>
+    <label>Peran (opsional)<input name="role" maxlength="40" autocomplete="off" placeholder="mis. Backend Developer"></label>
+    <label for="cwd">Folder kerja</label>
+    <div class="inline"><input id="cwd" name="cwd" required list="folders" autocomplete="off" placeholder="/home/anda/proyek, ~/proyek, atau nama folder baru"><button type="button" id="browse">Jelajahi…</button></div>
+    <datalist id="folders"></datalist>
+    <small id="rootHint">Folder mana saja di komputer ini.</small>
+    <small>Codex bisa membaca semua isi folder ini; dengan izin “boleh mengubah” ia juga bisa mengubahnya.</small>
+    <label>Izin<select name="sandbox"><option value="workspace-write">Boleh mengubah file di folder ini</option><option value="read-only">Hanya membaca</option></select></label>
+    <label>Model (opsional)<input name="model" maxlength="60" autocomplete="off" placeholder="bawaan Codex"></label>
+    <p id="addErr" role="alert"></p>
+    <div class="row"><button type="button" id="addCancel">Batal</button><button type="submit" id="addOk" class="primary">Tambah</button></div>
+  </form>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
