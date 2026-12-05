@@ -8,14 +8,17 @@
 <link rel="stylesheet" href="select.css">
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<main class="lobby">
-  <h1>🏢 Virtual Office</h1>
-  <p class="sub">Pilih kantor yang ingin Anda masuki. Setiap kantor adalah satu server backend dengan karyawan dan sesi Codex-nya sendiri.</p>
-  <p id="banner" class="banner" role="alert" hidden></p>
-  <div id="offices" class="cards"></div>
-  <button id="addOffice" class="primary">＋ Tambah Kantor</button>
-</main>
+<canvas id="city" tabindex="0" role="application" aria-label="Distrik kantor. Gunakan tombol panah atau W A S D untuk berjalan, dan E untuk masuk ke kantor di depan Anda. Atau pilih kantor dari daftar di bawah."></canvas>
+<header class="hud">
+  <div class="title"><h1>🏢 Virtual Office</h1><p>Jalan ke pintu kantor yang ingin Anda masuki</p></div>
+  <div class="tools"><button id="btnDay" class="round" aria-label="Ganti siang/malam" title="Siang / malam">🌙</button><button id="btnLook" class="round" aria-label="Ganti penampilan karakter" title="Ganti penampilan">🧍</button></div>
+</header>
+<p id="banner" class="banner" role="alert" hidden></p>
+<section id="dock" class="dock" hidden></section>
+<nav id="chips" class="chips" aria-label="Daftar kantor"></nav>
+<p id="hint" class="hint"></p>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<div id="fade"></div>
 <dialog id="officeDlg">
   <form id="officeForm" method="dialog">
     <h2 id="dlgTitle">Tambah Kantor</h2>

@@ -41,7 +41,11 @@ Di frontend: **Tambah Kantor** → isi nama, URL backend (`http://host:3000`), d
 
 ## Alur masuk
 
-1. **Pilih kantor**: papan direktori berisi kantor yang tersimpan, dengan status (tersedia / kunci tidak cocok / alamat frontend belum diizinkan / tidak terjangkau). Bisa tambah, ubah, hapus.
+1. **Pilih kantor: sebuah distrik kecil yang bisa dimainkan.** Setiap kantor tersimpan adalah **gedung** di sepanjang jalan, dengan nama di papan dan di bendera atap. Anda berjalan dengan karakter ke depan pintunya; pintu kaca bergeser terbuka saat Anda dekat, lalu tekan **E** (atau tombol **Masuk**) dan karakter melangkah masuk ke pintu. Lahan kosong di ujung jalan adalah tempat **membangun kantor baru** (isi URL dan kunci; gedungnya didirikan di depan mata Anda dengan derek dan perancah).
+   - **Status terbaca dari gedungnya:** lampu beacon di atap (hijau = buka, merah = tutup, kuning = kunci tidak cocok / belum diizinkan / terkunci), jendela menyala atau gelap, papan *TUTUP*, gembok di pintu, kerucut lalu lintas, dan pemindai cahaya saat sedang diperiksa.
+   - **Hidup:** siang dan malam yang beralih mulus (lampu jalan dan jendela menyala di malam hari, tombol ☀️/🌙), mobil lewat, pejalan kaki, burung, awan, bintang dan bulan, bendera berkibar.
+   - **Kendali:** ← ↑ → ↓ atau W A S D untuk berjalan, **E**/Enter/Spasi untuk masuk, klik atau ketuk jalan/gedung untuk berjalan ke sana (tahan untuk mengarahkan). Tombol 🧍 mengganti penampilan karakter. Di bawah layar ada **daftar kantor**: satu ketukan membawa Anda berjalan ke gedung itu (juga jalur aksesibel untuk pembaca layar dan papan ketik). Di depan sebuah pintu muncul kartu aksi: **Masuk · Periksa · Ubah · Hapus**.
+   - Tanpa kantor, jalan hanya berisi lahan kosong yang berpendar. Tombol Kembali setelah masuk memulihkan layar seperti semula.
 2. **Satpam**: di depan gedung kantor yang dipilih (papan nama gedung = nama kantor), satpam meminta ID dan kata sandi. Salah → menggeleng; 5× salah → terkunci 5 menit; kunci kantor salah atau server mati → satpam menjelaskannya.
 3. **Kantor**: kosong sampai Anda **＋ Tambah Karyawan** (folder kerja boleh dari mana saja di host, kecuali folder berbahaya; tombol **Jelajahi…**).
 
@@ -85,11 +89,11 @@ Karyawan membawa `lastReply: {t, text}`, balasan terakhir Codex yang menjadi gel
 ## Struktur
 
 `backend/src`: `app.js` (HTTP, kunci, CORS, SSE) · `auth.js` · `office-config.js` · `office.js` · `codex-runner.js` · `hub.js` · `workspaces.js` · `employee-store.js`; `backend/scripts`: `user.js`, `office.js`; `backend/tools/fake-codex.mjs`.
-`frontend/public`: `index.html` (pilih kantor) · `login.html` (satpam) · `office.html` (kantor); `js/`: `offices.js`, `api.js`, `sse.js`, `client.js`, `markdown.js`, `bubbles.js`, `ui.js`, `behavior.js`, `render/*`, dst.; `frontend/server.js` (server statis).
+`frontend/public`: `index.html` (distrik kantor yang bisa dimainkan; logikanya di `js/city/`: `world.js` tata letak, tabrakan, gerak; `game.js` permainan; `render.js` gambar)  · `login.html` (satpam) · `office.html` (kantor); `js/`: `offices.js`, `api.js`, `sse.js`, `client.js`, `markdown.js`, `bubbles.js`, `ui.js`, `behavior.js`, `render/*`, dst.; `frontend/server.js` (server statis).
 
 ## Pengujian
 
-`npm test` (root) menjalankan backend (30 tes: kunci, login, CORS, sesi, siklus karyawan, folder kerja, kondisi balapan saat proses Codex masih keluar) lalu frontend (40 tes: penyimpanan kantor, klien API, SSE, Markdown termasuk uji XSS dan input patologis, perilaku karakter, render, server statis, dan **ujung ke ujung**: modul frontend yang sama dengan browser melawan backend sungguhan).
+`npm test` (root) menjalankan backend (30 tes: kunci, login, CORS, sesi, siklus karyawan, folder kerja, kondisi balapan saat proses Codex masih keluar) lalu frontend (52 tes: distrik kantor yang bisa dimainkan (tata letak, tabrakan dan meluncur di sekeliling rintangan, gerak, pintu, urutan masuk, pembangunan, siang/malam, tombol Kembali, 0 sampai 12 gedung), penyimpanan kantor, klien API, SSE, Markdown termasuk uji XSS dan input patologis, perilaku karakter, render, server statis, dan **ujung ke ujung**: modul frontend yang sama dengan browser melawan backend sungguhan).
 
 ## Batasan
 

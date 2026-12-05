@@ -12,7 +12,7 @@ test('serves the three pages and every module, with strict headers', async () =>
   const root = await get('/'); assert.equal(root.status, 200); assert.match(root.text, /Pilih Kantor/);
   assert.match(root.headers['content-security-policy'], /script-src|default-src 'self'/); assert.match(root.headers['content-security-policy'], /connect-src 'self' http: https:/);
   assert.equal(root.headers['x-content-type-options'], 'nosniff');
-  for (const p of ['/login.html', '/office.html', '/js/main.js', '/js/select.js', '/js/login.js', '/js/markdown.js', '/styles.css', '/select.css', '/login.css']) assert.equal((await get(p)).status, 200, p);
+  for (const p of ['/login.html', '/office.html', '/js/main.js', '/js/select.js', '/js/city/game.js', '/js/city/world.js', '/js/city/render.js', '/js/login.js', '/js/markdown.js', '/styles.css', '/select.css', '/login.css']) assert.equal((await get(p)).status, 200, p);
   assert.match((await get('/js/main.js')).headers['content-type'], /javascript/);
   assert.equal((await get('/', 'HEAD')).text, '');
 });

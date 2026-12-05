@@ -2,7 +2,7 @@ import { STATUS_COLOR } from '../config.js';
 import { P } from '../iso.js';
 
 /** Draws one character plus its name pill and status bubble. `status` comes from the AgentStore. */
-export function drawCharacter(g, c, status, selected, t, caption = '') {
+export function drawCharacter(g, c, status, selected, t, caption = '', opts = {}) {
   const { ctx } = g, s = status, sit = c.pose === 'sit', mv = c.pose === 'walk';
   let x = c.x, y = c.y;
   if (sit) { x += c.goal.dx * 0.1; y += c.goal.dy * 0.1; }
@@ -45,6 +45,7 @@ export function drawCharacter(g, c, status, selected, t, caption = '') {
   if (c.front) { ctx.fillStyle = '#1b1e2d'; g.dot(f * 2.2 - 1.8, hy + 0.8, 1); g.dot(f * 2.2 + 1.8, hy + 0.8, 1); }
   ctx.restore();
 
+  if (opts.noLabel) return; // pedestrians: just the body
   ctx.save(); ctx.translate(gx, gy); ctx.globalAlpha = c.alpha < 1 ? 0.75 : 1;
   ctx.font = '600 8.5px system-ui,sans-serif'; ctx.textBaseline = 'middle';
   const w = ctx.measureText(c.short).width + 18; // name pill with status dot
